@@ -1,8 +1,14 @@
 {
   "name": "overseer-bridge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "description": "Streams your Claude Code sessions to the Overseer 3D office (local only, redacted).",
+  "homepage": "https://agent-overseer.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ilf-Ali-Momin/overseer.git",
+    "directory": "packages/overseer-bridge"
+  },
   "type": "module",
   "bin": {
     "overseer-bridge": "dist/cli.js"

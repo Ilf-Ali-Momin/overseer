@@ -1,6 +1,6 @@
 # overseer-bridge
 
-Streams your Claude Code sessions to [Overseer](https://overseer-liard-seven.vercel.app), a 3D office
+Streams your Claude Code sessions to [Overseer](https://agent-overseer.vercel.app), a 3D office
 where each agent is an animated character.
 
 ```bash
