@@ -20,7 +20,7 @@ const H = Math.round((W * 9) / 16);
 const require = createRequire(import.meta.url);
 const gifencSrc = readFileSync(require.resolve('gifenc/dist/gifenc.js'), 'utf8');
 
-const port = 9334;
+const port = Number(process.env.CDP_PORT ?? 9334);
 const chrome = spawn(
   process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   [

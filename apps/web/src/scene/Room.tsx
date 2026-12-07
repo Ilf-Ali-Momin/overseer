@@ -7,8 +7,8 @@ import { Door } from './Door';
 import { DOOR_TILE_Z, ROOM_D, ROOM_W, WALL_H } from './layout';
 import { MergedFurniture, type Placement } from './MergedFurniture';
 
-const WALL_COLOR = '#d9d2c5';
-const FLOOR_COLOR = '#a58a6d';
+const WALL_COLOR = '#efe5d3';
+const FLOOR_COLOR = '#e3ac6f';
 const WALL_T = 0.06;
 
 /** Tiles on the back wall (z = 0) that get a window instead of plain wall. */

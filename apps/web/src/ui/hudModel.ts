@@ -10,10 +10,10 @@ export interface StatusView {
 }
 
 export const STATUS_VIEW: Record<BridgeStatus, StatusView> = {
-  open: { label: 'Live', color: '#4ade80' },
-  connecting: { label: 'Connecting', color: '#fbbf24' },
-  closed: { label: 'Bridge offline', color: '#f87171', hint: 'run pnpm dev:bridge' },
-  off: { label: 'Demo', color: '#8b93a7' },
+  open: { label: 'Live', color: '#3ddc97' },
+  connecting: { label: 'Connecting', color: '#ffd23f' },
+  closed: { label: 'Bridge offline', color: '#ff5d73', hint: 'run npx overseer-bridge' },
+  off: { label: 'Demo', color: '#59c3ff' },
 };
 
 /** Agents still in the office and not on their way out at `now`. */
@@ -28,8 +28,8 @@ export function hudView(mode: Mode, status: BridgeStatus): StatusView {
   if (mode === 'demo') {
     return {
       label: 'Demo',
-      color: '#8b93a7',
-      hint: status === 'open' ? 'recording, bridge available' : 'recording, no bridge',
+      color: '#59c3ff',
+      hint: status === 'open' ? 'playing a recording, bridge ready' : 'playing a recording',
     };
   }
   // `off` = no bridge connection at all (fake agents page): show Demo, not Connecting.

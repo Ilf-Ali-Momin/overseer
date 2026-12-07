@@ -6,9 +6,6 @@ import { useAgentsStore } from '@/state/agents';
 import { clockTime, shortTool } from './panelModel';
 import { riskFeed } from './riskFeedModel';
 
-const MUTED = '#8b93a7';
-const LEVEL_COLOR = { medium: '#fbbf24', high: '#f87171' } as const;
-
 /** Latest medium and high risk events across all agents. Click a row to follow that agent. */
 export function RiskFeed() {
   const agents = useAgentsStore((s) => s.agents);
@@ -18,143 +15,55 @@ export function RiskFeed() {
   const highs = rows.filter((r) => r.level === 'high').length;
 
   return (
-    <section
-      aria-label="Risk feed"
-      style={{
-        position: 'fixed',
-        left: 16,
-        bottom: 72,
-        width: 330,
-        maxWidth: 'calc(100vw - 32px)',
-        borderRadius: 12,
-        background: 'rgba(16, 19, 27, 0.92)',
-        border: `1px solid ${highs > 0 ? '#7f2a2a' : '#2a3040'}`,
-        color: '#e6e9f0',
-        fontSize: 12,
-        lineHeight: 1.4,
-        zIndex: 25,
-      }}
-    >
+    <section aria-label="Risk radar" className="card radar" data-alert={highs > 0}>
       <button
         type="button"
+        className="radar-head"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        style={{
-          display: 'flex',
-          width: '100%',
-          alignItems: 'center',
-          gap: 8,
-          padding: '8px 12px',
-          font: 'inherit',
-          fontSize: 12,
-          color: 'inherit',
-          background: 'none',
-          border: 'none',
-          cursor: 'pointer',
-          textAlign: 'left',
-        }}
       >
-        <strong style={{ letterSpacing: '0.06em' }}>RISK RADAR</strong>
-        <span style={{ color: rows.length ? LEVEL_COLOR[highs ? 'high' : 'medium'] : MUTED }}>
-          {rows.length === 0
-            ? 'all clear'
-            : `${rows.length} flagged${highs ? `, ${highs} high` : ''}`}
+        <span aria-hidden>{highs > 0 ? '🚨' : rows.length > 0 ? '⚠️' : '🛡️'}</span>
+        <span className="radar-title">Risk radar</span>
+        {rows.length === 0 ? (
+          <span className="muted">all clear</span>
+        ) : (
+          <span className={`pill ${highs ? 'pill-high' : 'pill-medium'}`}>
+            {rows.length} flagged{highs ? `, ${highs} high` : ''}
+          </span>
+        )}
+        <span className="muted" style={{ marginLeft: 'auto' }} aria-hidden>
+          {open ? '▾' : '▸'}
         </span>
-        <span style={{ marginLeft: 'auto', color: MUTED }}>{open ? '▾' : '▸'}</span>
       </button>
       {open && rows.length > 0 ? (
-        <ol
-          style={{
-            listStyle: 'none',
-            margin: 0,
-            padding: '0 8px 8px',
-            maxHeight: 'min(260px, 40vh)',
-            overflowY: 'auto',
-          }}
-        >
+        <ol className="radar-list">
           {rows.map((r) => (
             <li key={`${r.agentId}|${r.id}`}>
               <button
                 type="button"
+                className="radar-row"
                 onClick={() => useAgentsStore.getState().select(r.agentId)}
                 title={`${r.reasons.join('; ')}${r.summary ? `\n${r.summary}` : ''}`}
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  padding: '5px 6px',
-                  font: 'inherit',
-                  fontSize: 12,
-                  color: 'inherit',
-                  textAlign: 'left',
-                  background: 'none',
-                  border: 'none',
-                  borderTop: '1px solid #1f2533',
-                  cursor: 'pointer',
-                }}
               >
                 <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span
-                    style={{
-                      padding: '0 5px',
-                      borderRadius: 4,
-                      fontSize: 10,
-                      fontWeight: 700,
-                      color: '#0b0d12',
-                      background: LEVEL_COLOR[r.level],
-                    }}
-                  >
-                    {r.level.toUpperCase()}
-                  </span>
-                  <span
-                    style={{
-                      width: 7,
-                      height: 7,
-                      borderRadius: '50%',
-                      background: agentColor(r.agentId),
-                    }}
-                  />
-                  <span
-                    style={{
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                      flex: 1,
-                    }}
-                  >
+                  <span className={`pill pill-${r.level}`}>{r.level}</span>
+                  <span className="dot" style={{ background: agentColor(r.agentId) }} />
+                  <strong className="ellipsis" style={{ flex: 1 }}>
                     {r.agentName}
-                  </span>
-                  <span
-                    style={{
-                      color: MUTED,
-                      fontFamily: 'ui-monospace, Menlo, monospace',
-                      fontSize: 11,
-                    }}
-                  >
-                    {clockTime(r.ts)}
-                  </span>
+                  </strong>
+                  <span className="mono muted">{clockTime(r.ts)}</span>
                 </span>
                 {r.verdict ? (
-                  <span style={{ display: 'block', color: '#e6e9f0', marginTop: 2 }}>
-                    {r.verdict}
-                  </span>
+                  <span style={{ display: 'block', marginTop: 3 }}>{r.verdict}</span>
                 ) : null}
                 <span
-                  style={{ display: 'block', color: r.verdict ? MUTED : '#c9cfdd', marginTop: 2 }}
+                  className={r.verdict ? 'muted' : undefined}
+                  style={{ display: 'block', marginTop: 3 }}
                 >
                   {r.reasons.join('; ')}
                 </span>
                 {r.summary ? (
-                  <span
-                    style={{
-                      display: 'block',
-                      color: MUTED,
-                      fontFamily: 'ui-monospace, Menlo, monospace',
-                      fontSize: 11,
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
+                  <span className="mono muted ellipsis" style={{ display: 'block' }}>
                     {r.tool ? `${shortTool(r.tool)}: ` : ''}
                     {r.summary}
                   </span>

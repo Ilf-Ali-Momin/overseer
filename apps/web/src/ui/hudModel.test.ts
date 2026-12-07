@@ -33,7 +33,7 @@ describe('hud model', () => {
   it('shows demo mode and bridge status', () => {
     expect(hudView('demo', 'closed')).toMatchObject({
       label: 'Demo',
-      hint: 'recording, no bridge',
+      hint: 'playing a recording',
     });
     expect(hudView('live', 'open').label).toBe('Live');
     expect(hudView('waiting', 'closed').label).toBe('Connecting');

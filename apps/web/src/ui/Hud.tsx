@@ -33,93 +33,49 @@ export function Hud() {
   const controlled = mode !== 'waiting' || status !== 'off';
 
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      style={{
-        position: 'fixed',
-        top: 46,
-        left: 20,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 4,
-        fontSize: 13,
-        color: '#c9cfdd',
-        pointerEvents: 'none',
-      }}
-    >
-      <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span
-          aria-hidden
-          style={{
-            width: 8,
-            height: 8,
-            borderRadius: '50%',
-            background: view.color,
-            boxShadow: `0 0 6px ${view.color}`,
-          }}
-        />
-        {view.label}
-        {view.hint ? <span style={{ color: '#8b93a7' }}>: {view.hint}</span> : null}
-      </span>
-      <span style={{ color: '#8b93a7' }}>
-        {count} active {count === 1 ? 'agent' : 'agents'}
-      </span>
-      {totals.tokens > 0 ? (
-        <span
-          style={{ color: '#8b93a7', pointerEvents: 'auto' }}
-          title="Estimated from list prices per model (cache reads and writes included); not a bill."
-        >
-          {formatTokens(totals.tokens)} tokens · ~{formatCost(totals.cost)} est.
+    <div className="card hud">
+      <h1 className="wordmark">Overseer</h1>
+      <div role="status" aria-live="polite" className="hud-status">
+        <span className="pill hud-mode" style={{ background: view.color }}>
+          <span className="dot" style={{ background: 'var(--paper)' }} aria-hidden />
+          {view.label}
         </span>
-      ) : null}
-      <button
-        type="button"
-        onClick={() => {
-          // The click also unlocks Web Audio (browsers block sound until the user interacts).
-          unlockAudio();
-          useSoundStore.getState().toggle();
-        }}
-        aria-pressed={!muted}
-        aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
-        title={muted ? 'Sound off' : 'Sound on'}
-        style={{
-          pointerEvents: 'auto',
-          alignSelf: 'flex-start',
-          marginTop: 2,
-          font: 'inherit',
-          fontSize: 12,
-          padding: '3px 9px',
-          borderRadius: 6,
-          border: '1px solid #2a3040',
-          background: muted ? '#151923' : '#7c9cff',
-          color: muted ? '#e6e9f0' : '#0b0d12',
-          cursor: 'pointer',
-        }}
-      >
-        {muted ? 'Sound: off' : 'Sound: on'}
-      </button>
-      {controlled && mode !== 'waiting' ? (
+        {view.hint ? <span className="muted">{view.hint}</span> : null}
+        <span>
+          <strong>{count}</strong> {count === 1 ? 'agent' : 'agents'} at work
+        </span>
+        {totals.tokens > 0 ? (
+          <span
+            className="muted"
+            title="Estimated from list prices per model (cache reads and writes included); not a bill."
+          >
+            {formatTokens(totals.tokens)} tokens, about {formatCost(totals.cost)}
+          </span>
+        ) : null}
+      </div>
+      <div className="hud-actions">
+        {controlled && mode !== 'waiting' ? (
+          <button
+            type="button"
+            className="btn btn-sm btn-primary"
+            onClick={() => setChoice(mode === 'demo' ? 'live' : 'demo')}
+          >
+            {mode === 'demo' ? 'Go live' : 'Watch demo'}
+          </button>
+        ) : null}
         <button
           type="button"
-          onClick={() => setChoice(mode === 'demo' ? 'live' : 'demo')}
-          style={{
-            pointerEvents: 'auto',
-            alignSelf: 'flex-start',
-            marginTop: 2,
-            font: 'inherit',
-            fontSize: 12,
-            padding: '3px 9px',
-            borderRadius: 6,
-            border: '1px solid #2a3040',
-            background: '#151923',
-            color: '#e6e9f0',
-            cursor: 'pointer',
+          className="btn btn-sm"
+          onClick={() => {
+            // The click also unlocks Web Audio (browsers block sound until the user interacts).
+            unlockAudio();
+            useSoundStore.getState().toggle();
           }}
+          aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
         >
-          {mode === 'demo' ? 'Go live' : 'Watch demo'}
+          {muted ? '🔇 Sound off' : '🔊 Sound on'}
         </button>
-      ) : null}
+      </div>
     </div>
   );
 }

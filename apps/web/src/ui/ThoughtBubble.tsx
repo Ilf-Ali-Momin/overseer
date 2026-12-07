@@ -15,45 +15,13 @@ export function ThoughtBubble({ id, result }: { id: string; result?: string | nu
   const text = result ? `✓ ${result}` : thought;
   return (
     <Html position={[0, 1.1, 0]} center zIndexRange={[15, 5]} style={{ pointerEvents: 'none' }}>
-      <div style={{ position: 'relative', transform: 'translateY(-50%)' }}>
-        <div
-          style={{
-            maxWidth: 180,
-            width: 'max-content',
-            padding: '5px 9px',
-            borderRadius: 12,
-            background: 'rgba(245, 247, 252, 0.95)',
-            color: '#1b2030',
-            fontSize: 11,
-            lineHeight: 1.35,
-            boxShadow: '0 3px 10px rgba(0,0,0,0.3)',
-            fontStyle: text === '…' ? 'normal' : 'italic',
-          }}
-        >
-          {text}
-        </div>
+      <div className="bubble">
+        <div className={`bubble-body${result ? ' bubble-done' : ''}`}>{text}</div>
         {/* Trailing thought dots. */}
+        <span className="bubble-dot" style={{ bottom: -9, width: 9, height: 9 }} />
         <span
-          style={{
-            position: 'absolute',
-            left: '50%',
-            bottom: -7,
-            width: 7,
-            height: 7,
-            borderRadius: '50%',
-            background: 'rgba(245, 247, 252, 0.95)',
-          }}
-        />
-        <span
-          style={{
-            position: 'absolute',
-            left: 'calc(50% - 5px)',
-            bottom: -13,
-            width: 4,
-            height: 4,
-            borderRadius: '50%',
-            background: 'rgba(245, 247, 252, 0.95)',
-          }}
+          className="bubble-dot"
+          style={{ bottom: -17, width: 6, height: 6, marginLeft: -5, borderWidth: 1.5 }}
         />
       </div>
     </Html>
