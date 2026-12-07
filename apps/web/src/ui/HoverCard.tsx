@@ -19,7 +19,7 @@ export function HoverCard({ id, color }: { id: string; color: string }) {
 
   return (
     <Html position={[0, 1.15, 0]} center zIndexRange={[20, 10]} style={{ pointerEvents: 'none' }}>
-      <div className="card hover-card" style={{ boxShadow: `4px 4px 0 ${color}` }}>
+      <div className="card hover-card" style={{ borderTop: `3px solid ${color}` }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 2 }}>
           <span className="dot" style={{ background: color }} />
           <strong className="ellipsis" style={{ fontSize: 15, flex: 1 }}>

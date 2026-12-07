@@ -4,6 +4,7 @@ import { useGLTF } from '@react-three/drei';
 import { useLayoutEffect, useMemo } from 'react';
 import { InstancedMesh, Matrix4, type Mesh, type Material, type BufferGeometry } from 'three';
 import { furnitureUrl, type FurnitureName } from './Model';
+import { applyTheme } from './theme';
 
 interface Part {
   geometry: BufferGeometry;
@@ -30,6 +31,7 @@ export function InstancedModel({
   const { scene } = useGLTF(furnitureUrl(name));
 
   const parts = useMemo<Part[]>(() => {
+    applyTheme(scene);
     scene.updateMatrixWorld(true);
     const out: Part[] = [];
     scene.traverse((o) => {

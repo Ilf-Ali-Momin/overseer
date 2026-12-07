@@ -17,7 +17,7 @@ describe('day cycle', () => {
     expect(evening.keyIntensity).toBeGreaterThan(night.keyIntensity);
     expect(night.key.b).toBeGreaterThan(night.key.r);
     expect(morning.key.r).toBeGreaterThan(morning.key.b);
-    expect(morning.key.getHexString()).toBe('ffe2b8');
+    expect(morning.key.getHexString()).toBe('ffd9c2');
   });
 
   it('uses the earliest session start', () => {

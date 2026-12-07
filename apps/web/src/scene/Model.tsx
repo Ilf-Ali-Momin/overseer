@@ -4,6 +4,7 @@ import { useGLTF } from '@react-three/drei';
 import type { ThreeElements } from '@react-three/fiber';
 import { useMemo } from 'react';
 import type { Mesh, Object3D } from 'three';
+import { applyTheme } from './theme';
 
 export type FurnitureName =
   | 'desk'
@@ -76,6 +77,7 @@ type ModelProps = ThreeElements['group'] & {
 export function Model({ name, castShadow = true, receiveShadow = true, ...props }: ModelProps) {
   const { scene } = useGLTF(furnitureUrl(name));
   const clone = useMemo(() => {
+    applyTheme(scene);
     const c = scene.clone(true);
     enableShadows(c, castShadow, receiveShadow);
     return c;

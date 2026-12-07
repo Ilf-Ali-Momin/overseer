@@ -32,7 +32,7 @@ export default function Office() {
         style={{ position: 'fixed', inset: 0 }}
         onPointerMissed={() => useAgentsStore.getState().select(null)}
       >
-        <color attach="background" args={['#6f5cf0']} />
+        <color attach="background" args={['#1b1435']} />
         <CameraRig />
         <Lighting />
         <Suspense fallback={null}>

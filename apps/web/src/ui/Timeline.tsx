@@ -20,7 +20,7 @@ export function Timeline() {
     <div role="group" aria-label="Demo timeline" className="card timeline">
       <button
         type="button"
-        className="btn btn-primary play"
+        className="btn play"
         onClick={demoControls.toggle}
         aria-label={playing ? 'Pause' : 'Play'}
       >

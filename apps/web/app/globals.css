@@ -1,25 +1,21 @@
-/*
- * Toy office look: white sticker cards with an ink outline and a hard offset shadow, a rounded
- * chunky typeface, and bright candy accents on a violet backdrop. Keep shared styles here; only
- * per-agent colors stay inline.
- */
+/* Plain overlay UI: white cards and buttons over the 3D office. Only per-agent colors stay inline. */
 :root {
-  --backdrop: #6f5cf0;
-  --ink: #1d1640;
+  --backdrop: #1b1435;
+  --ink: #1f2330;
   --paper: #ffffff;
-  --lilac: #efebff;
-  --muted: #6b6394;
-  --sun: #ffd23f;
-  --mint: #3ddc97;
-  --tangerine: #ff9f1c;
-  --coral: #ff5d73;
-  --sky: #59c3ff;
+  --lilac: #f3f4f7;
+  --line: #dfe2e8;
+  --muted: #6b7280;
+  --sun: #2f6fed;
+  --mint: #16a34a;
+  --tangerine: #f59e0b;
+  --coral: #e5484d;
+  --sky: #3b82f6;
   --fg: var(--ink);
   --accent: var(--sun);
-  --radius: 14px;
-  --shadow: 4px 4px 0 var(--ink);
-  --shadow-sm: 2px 2px 0 var(--ink);
-  --font: var(--font-fun), ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --radius: 10px;
+  --shadow: 0 4px 16px rgba(10, 12, 30, 0.18);
+  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
@@ -43,7 +39,7 @@ input {
 }
 
 :focus-visible {
-  outline: 3px solid var(--sun);
+  outline: 2px solid var(--sun);
   outline-offset: 2px;
 }
 
@@ -52,7 +48,7 @@ input {
 .card {
   background: var(--paper);
   color: var(--ink);
-  border: 2.5px solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   font-size: 13px;
@@ -82,37 +78,22 @@ input {
   justify-content: center;
   gap: 6px;
   padding: 5px 12px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   background: var(--paper);
   color: var(--ink);
   font-size: 13px;
-  font-weight: 600;
-  box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition:
-    transform 80ms ease,
-    box-shadow 80ms ease,
-    background 120ms ease;
 }
 
 .btn:hover {
   background: var(--lilac);
 }
 
-.btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 0 var(--ink);
-}
-
-.btn[aria-pressed='true'],
-.btn-primary {
-  background: var(--sun);
-}
-
-.btn-primary:hover,
-.btn[aria-pressed='true']:hover {
-  background: #ffdc66;
+.btn[aria-pressed='true'] {
+  background: #e8efff;
+  border-color: var(--sun);
+  color: var(--sun);
 }
 
 .btn-sm {
@@ -125,34 +106,35 @@ input {
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 1px 9px;
-  border: 2px solid var(--ink);
+  gap: 6px;
+  padding: 1px 8px;
   border-radius: 999px;
+  background: var(--lilac);
   font-size: 12px;
-  font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.6;
   white-space: nowrap;
 }
 
 .pill-high {
-  background: var(--coral);
+  background: #fde8e8;
+  color: #b42318;
 }
 
 .pill-medium {
-  background: var(--tangerine);
+  background: #fef3c7;
+  color: #92400e;
 }
 
 .pill-low {
-  background: var(--sky);
+  background: #e0ecff;
+  color: #1d4ed8;
 }
 
 .dot {
   display: inline-block;
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   flex: none;
-  border: 2px solid var(--ink);
   border-radius: 50%;
 }
 
@@ -163,20 +145,15 @@ input {
   top: 16px;
   left: 16px;
   z-index: 20;
-  width: 236px;
-  padding: 12px 14px 14px;
-  transform: rotate(-1.5deg);
-  transform-origin: top left;
+  width: 230px;
+  padding: 12px 14px;
 }
 
 .wordmark {
-  margin: 0 0 8px;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  text-shadow: 3px 3px 0 var(--sun);
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .hud-status {
@@ -210,7 +187,6 @@ input {
 
 .radar[data-alert='true'] {
   border-color: var(--coral);
-  box-shadow: 4px 4px 0 var(--coral);
 }
 
 .radar-head {
@@ -227,8 +203,7 @@ input {
 }
 
 .radar-title {
-  font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .radar-list {
@@ -247,13 +222,13 @@ input {
   color: inherit;
   text-align: left;
   background: var(--lilac);
-  border: 2px solid transparent;
-  border-radius: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
   cursor: pointer;
 }
 
 .radar-row:hover {
-  border-color: var(--ink);
+  border-color: var(--line);
 }
 
 /* ---------- Timeline (bottom centre) ---------- */
@@ -269,24 +244,22 @@ input {
   gap: 8px;
   padding: 8px 12px;
   transform: translateX(-50%);
-  border-radius: 999px;
 }
 
 .timeline input[type='range'] {
   flex: 1;
   min-width: 60px;
-  accent-color: var(--ink);
+  accent-color: var(--sun);
 }
 
 .timeline select {
   max-width: 110px;
   padding: 3px 8px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   background: var(--paper);
   color: var(--ink);
   font-size: 12px;
-  font-weight: 600;
 }
 
 .play {
@@ -327,12 +300,12 @@ input {
   align-items: flex-start;
   gap: 8px;
   padding: 12px 14px;
-  border-bottom: 2.5px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 
 .panel-name {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -345,8 +318,9 @@ input {
 
 .panel-section {
   margin: 14px 0 6px;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .event-row {
@@ -375,23 +349,20 @@ input {
   padding: 5px 11px;
   background: var(--paper);
   color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: 16px;
-  box-shadow: var(--shadow-sm);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   font-size: 12px;
-  font-weight: 500;
   line-height: 1.35;
 }
 
 .bubble-done {
-  background: var(--mint);
+  background: #dcfce7;
 }
 
 .bubble-dot {
   position: absolute;
   left: 50%;
   background: var(--paper);
-  border: 2px solid var(--ink);
   border-radius: 50%;
 }
 
@@ -402,17 +373,10 @@ input {
   left: 16px !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .btn {
-    transition: none;
-  }
-}
-
 @media (max-width: 640px) {
   .hud {
     width: auto;
     max-width: calc(100vw - 32px);
-    transform: none;
   }
 
   .radar {

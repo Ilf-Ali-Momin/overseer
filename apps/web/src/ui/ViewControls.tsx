@@ -9,7 +9,7 @@ export function ViewControls() {
   return (
     <div className="view-controls">
       <button type="button" className="btn" onClick={toggleOrbit} aria-pressed={orbit}>
-        {orbit ? '🎥 Orbit on' : '🎥 Orbit off'}
+        {orbit ? 'Orbit on' : 'Orbit off'}
       </button>
     </div>
   );

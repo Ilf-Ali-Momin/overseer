@@ -8,7 +8,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const [url, waitMs, out, evalJs] = process.argv.slice(2);
-const port = 9333;
+const port = Number(process.env.CDP_PORT ?? 9333);
 const chrome = spawn(
   process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   [

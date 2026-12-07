@@ -31,29 +31,30 @@ interface Stop {
   skyIntensity: number;
 }
 
+// A gaming room is always a bit dim so the neon reads; it still drifts warmer to cooler.
 const MORNING: Stop = {
-  key: '#ffe2b8',
-  keyIntensity: 2.2,
-  ambient: '#c9d4ff',
-  ambientIntensity: 0.55,
-  sky: '#fff1dd',
-  skyIntensity: 0.5,
+  key: '#ffd9c2',
+  keyIntensity: 1.7,
+  ambient: '#8a7cff',
+  ambientIntensity: 0.7,
+  sky: '#c4b5ff',
+  skyIntensity: 0.6,
 };
 const EVENING: Stop = {
-  key: '#ffad6b',
-  keyIntensity: 1.7,
-  ambient: '#d9c2ff',
-  ambientIntensity: 0.48,
-  sky: '#ffcf9e',
-  skyIntensity: 0.45,
+  key: '#ff9fd0',
+  keyIntensity: 1.35,
+  ambient: '#9466ff',
+  ambientIntensity: 0.62,
+  sky: '#ff9ad8',
+  skyIntensity: 0.52,
 };
 const NIGHT: Stop = {
-  key: '#9fb4ff',
-  keyIntensity: 0.9,
-  ambient: '#7a86d9',
-  ambientIntensity: 0.4,
-  sky: '#6a78b8',
-  skyIntensity: 0.35,
+  key: '#8fa8ff',
+  keyIntensity: 0.85,
+  ambient: '#5258e0',
+  ambientIntensity: 0.52,
+  sky: '#5c66cc',
+  skyIntensity: 0.42,
 };
 
 const mix = (a: string, b: string, t: number) => new Color(a).lerp(new Color(b), t);

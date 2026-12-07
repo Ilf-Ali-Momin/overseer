@@ -98,13 +98,13 @@ export function obstacles(): Box[] {
     box(11.05, 0, 12.75, 0.75), // kitchen bar, fridge, coffee machine
     box(12.95, 0, 13.5, 0.55), // trash can
     box(11.2, 7.95, ROOM_W, ROOM_D), // lounge sofa, table and chair
-    box(0, 1.0, 0.6, 2.2), // bookcases
-    prop(0.35, 0.35),
+    box(0, 1.15, 0.45, 2.15), // trophy cabinet
+    box(0.9, 0, 2.25, 0.75), // arcade cabinets
+    box(6.75, 9.1, 9.25, ROOM_D), // bean bags
     prop(0.35, 9.6),
     prop(5.2, 0.35),
-    prop(8.8, 0.35),
-    box(0.1, 7.0, 0.6, 7.5), // coat rack
     box(13.25, 2.55, ROOM_W, 3.2), // speaker
+    box(13.25, 5.95, ROOM_W, 6.6), // speaker
   ];
 }
 
@@ -120,9 +120,11 @@ export const WANDER_SPOTS: readonly WanderSpot[] = [
   { name: 'fridge', point: [12.35, 1.15], yaw: Math.PI },
   { name: 'back window left', point: [3.5, 0.75], yaw: Math.PI },
   { name: 'back window right', point: [10.0, 0.75], yaw: Math.PI },
-  { name: 'whiteboard', point: [7.4, 0.85], yaw: Math.PI },
+  { name: 'leaderboard', point: [6.6, 0.9], yaw: Math.PI },
+  { name: 'arcade', point: [1.55, 1.05], yaw: Math.PI },
+  { name: 'bean bags', point: [8.0, 8.75], yaw: 0 },
   { name: 'plant', point: [5.4, 1.05], yaw: Math.PI },
   { name: 'left window', point: [0.75, 4.5], yaw: -Math.PI / 2 },
-  { name: 'bookcase', point: [1.05, 1.6], yaw: -Math.PI / 2 },
+  { name: 'trophies', point: [0.95, 1.65], yaw: -Math.PI / 2 },
   { name: 'lounge', point: [10.7, 8.7], yaw: Math.PI / 2 },
 ];

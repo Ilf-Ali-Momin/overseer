@@ -36,8 +36,8 @@ export function Hud() {
     <div className="card hud">
       <h1 className="wordmark">Overseer</h1>
       <div role="status" aria-live="polite" className="hud-status">
-        <span className="pill hud-mode" style={{ background: view.color }}>
-          <span className="dot" style={{ background: 'var(--paper)' }} aria-hidden />
+        <span className="pill hud-mode">
+          <span className="dot" style={{ background: view.color }} aria-hidden />
           {view.label}
         </span>
         {view.hint ? <span className="muted">{view.hint}</span> : null}
@@ -57,7 +57,7 @@ export function Hud() {
         {controlled && mode !== 'waiting' ? (
           <button
             type="button"
-            className="btn btn-sm btn-primary"
+            className="btn btn-sm"
             onClick={() => setChoice(mode === 'demo' ? 'live' : 'demo')}
           >
             {mode === 'demo' ? 'Go live' : 'Watch demo'}
@@ -73,7 +73,7 @@ export function Hud() {
           }}
           aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
         >
-          {muted ? '🔇 Sound off' : '🔊 Sound on'}
+          {muted ? 'Sound off' : 'Sound on'}
         </button>
       </div>
     </div>

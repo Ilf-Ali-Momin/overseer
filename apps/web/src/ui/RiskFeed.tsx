@@ -22,7 +22,6 @@ export function RiskFeed() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
       >
-        <span aria-hidden>{highs > 0 ? '🚨' : rows.length > 0 ? '⚠️' : '🛡️'}</span>
         <span className="radar-title">Risk radar</span>
         {rows.length === 0 ? (
           <span className="muted">all clear</span>

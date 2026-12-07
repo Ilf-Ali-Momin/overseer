@@ -50,8 +50,12 @@ export function AgentPanel() {
   const risks = riskEvents(agent.events);
 
   return (
-    <aside aria-label={`Agent ${info.name}`} className="card panel">
-      <div className="panel-head" style={{ background: color }}>
+    <aside
+      aria-label={`Agent ${info.name}`}
+      className="card panel"
+      style={{ borderTop: `3px solid ${color}` }}
+    >
+      <div className="panel-head">
         <div style={{ flex: 1, minWidth: 0 }}>
           <div className="panel-name ellipsis">{info.name}</div>
           <div>
@@ -72,7 +76,7 @@ export function AgentPanel() {
 
       <div className="panel-body">
         <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-          <span className="pill" style={{ background: 'var(--sun)' }}>
+          <span className="pill">
             {info.state} for {formatDuration(info.stateSeconds)}
           </span>
           <span className="pill">{info.toolCount} tool calls</span>

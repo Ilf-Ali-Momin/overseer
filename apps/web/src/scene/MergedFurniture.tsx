@@ -15,6 +15,7 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { furnitureUrl, type FurnitureName } from './Model';
+import { applyTheme } from './theme';
 
 export interface Placement {
   name: FurnitureName;
@@ -73,6 +74,7 @@ export function MergedFurniture({ placements }: { placements: Placement[] }) {
       const gltf = byName.get(p.name);
       if (!gltf) continue;
       const placement = placementMatrix(p);
+      applyTheme(gltf.scene);
       gltf.scene.updateMatrixWorld(true);
       gltf.scene.traverse((o) => {
         const mesh = o as Mesh;

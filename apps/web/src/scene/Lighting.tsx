@@ -9,8 +9,8 @@ import { ROOM_CENTER, ROOM_D, ROOM_W } from './layout';
 import { pulseAmount } from './riskGlow';
 import { riskPulse } from './riskPulse';
 
-const AMBIENT = '#c9d4ff';
-const SKY = '#fff1dd';
+const AMBIENT = '#8a7cff';
+const SKY = '#c4b5ff';
 const PULSE = '#ff2a2a';
 
 /** Debug: `?time=0..1` pins the day phase (0 morning, 0.5 evening, 1 night). */
@@ -63,12 +63,12 @@ export function Lighting() {
   return (
     <>
       <ambientLight ref={ambient} intensity={0.55} color={AMBIENT} />
-      <hemisphereLight ref={hemi} args={[SKY, '#3a3f55', 0.5]} />
+      <hemisphereLight ref={hemi} args={[SKY, '#120d24', 0.45]} />
       <directionalLight
         ref={keyLight}
         castShadow
-        color="#ffe2b8"
-        intensity={2.2}
+        color="#ffd9c2"
+        intensity={1.7}
         position={[cx + 8, 14, cz + 6]}
         target-position={[cx, 0, cz]}
         shadow-mapSize={[2048, 2048]}

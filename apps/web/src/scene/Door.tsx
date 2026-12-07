@@ -8,6 +8,7 @@ import { actorPositions } from './actorPositions';
 import { dampDoor, doorTarget } from './doorSwing';
 import { DOOR_TILE_Z } from './layout';
 import { furnitureUrl } from './Model';
+import { applyTheme } from './theme';
 
 /** Where the Kenney doorway model sits in the x = 0 wall. */
 const POSITION: [number, number, number] = [0, 0, DOOR_TILE_Z + 0.75];
@@ -16,6 +17,7 @@ const POSITION: [number, number, number] = [0, 0, DOOR_TILE_Z + 0.75];
 export function Door() {
   const { scene } = useGLTF(furnitureUrl('doorway'));
   const { root, leaf } = useMemo(() => {
+    applyTheme(scene);
     const root = scene.clone(true);
     root.traverse((o) => {
       if ((o as Mesh).isMesh) {
